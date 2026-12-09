@@ -1,0 +1,40 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #e9eff4;
+  background: #14191f;
+  color-scheme: dark;
+  font-size: 16px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 290px; }
+main { width: min(100% - 2rem, 68rem); margin: 2rem auto; }
+a { color: #9ed5ff; }
+h1 { margin: 0 0 1rem; font-size: clamp(1.65rem, 4vw, 2.4rem); }
+.barra { background: #202933; padding: 1rem max(1rem, calc((100% - 68rem) / 2)); }
+.barra, .barra nav, .acciones, .encabezado, .paginacion { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; }
+.barra, .encabezado { justify-content: space-between; }
+.barra a { text-decoration: none; }
+.barra a.active { text-decoration: underline; text-underline-offset: .3rem; }
+.marca { font-size: 1.4rem; font-weight: 800; color: #ffcb74; }
+button, .boton {
+  border: 1px solid transparent; border-radius: .4rem; padding: .55rem .85rem;
+  color: #222017; background: #ffcb74; cursor: pointer; text-decoration: none; font: inherit; font-weight: 650;
+}
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 2px solid #9ed5ff; outline-offset: 3px; }
+.peligro { background: #f5aaa5; }
+.panel, .filtros, .registros { background: #202933; padding: 1.15rem; border: 1px solid #3b4857; border-radius: .65rem; }
+.panel { max-width: 40rem; }
+.acceso { max-width: 26rem; margin: auto; }
+form.panel { display: grid; gap: 1rem; }
+form.panel button { justify-self: start; }
+label { display: grid; gap: .35rem; }
+input, select { min-width: 0; width: 100%; border: 1px solid #6a7c90; border-radius: .35rem; padding: .55rem .65rem; background: #14191f; color: inherit; font: inherit; }
+.filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); align-items: end; gap: .75rem; }
+.registros { list-style: none; }
+.registros li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; padding: .7rem 0; overflow-wrap: anywhere; }
+.registros li + li { border-top: 1px solid #455266; }
+.registros span, dt { color: #becad6; }
+dl div { padding: .45rem 0; }
+dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
+.error { color: #ffb8b3; }
