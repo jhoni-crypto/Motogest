@@ -56,6 +56,18 @@ Abre `http://localhost:5173`, crea tu cuenta e inicia sesión. La API queda en `
 
 `npm run seed` agrega tres clientes, tres motocicletas y 15 servicios de ejemplo. Puedes ejecutarlo de nuevo sin duplicar los registros de muestra existentes.
 
+## Usar MongoDB Atlas
+
+Si ya tienes un clúster, en Atlas abre **Connect → Drivers** y selecciona **Node.js**. Crea un usuario de base de datos con permiso de lectura y escritura sobre `motogest` y autoriza la IP pública desde la que se ejecutará el backend.
+
+Copia la cadena en `backend/.env`. Agrega `/motogest` después del host y antes de los parámetros. Ejemplo con valores ficticios:
+
+```dotenv
+MONGO_URI=mongodb+srv://USUARIO:CONTRASEÑA@CLUSTER.mongodb.net/motogest
+```
+
+Sustituye los valores por los de Atlas y codifica los caracteres especiales de la contraseña para la URL. Trata la cadena completa como una credencial. Después ejecuta `npm run seed` y `npm start` desde `backend/`. Los datos de ejemplo se cargan en Atlas. Para inspeccionarlos con el shell de la práctica de clase, abre **Connect → Shell** y sigue el comando que proporciona Atlas.
+
 ## Recorrido para la revisión
 
 1. Registra un usuario, vuelve a usar el mismo correo e inicia sesión.
