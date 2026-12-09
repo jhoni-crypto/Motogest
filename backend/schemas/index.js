@@ -2,6 +2,8 @@ import Joi from 'joi';
 import { estados, tipos } from '../models/index.js';
 
 export const id = Joi.string().hex().length(24);
+export const parametrosId = Joi.object({ id: id.required() });
+export const cuerpoVacio = Joi.object().max(0);
 const texto = Joi.string().trim().max(150);
 const correo = Joi.string().trim().email({ tlds: false }).lowercase().max(254);
 const contraseña = Joi.string().min(8).max(72, 'utf8');

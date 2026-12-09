@@ -2,6 +2,8 @@ import * as recursos from '../services/recursos.js';
 import * as auth from '../services/auth.js';
 import { HttpError } from '../middlewares/index.js';
 
+export const salud = (req, res) => res.json({ status: 'ok' });
+
 export const registro = async (req, res) => res.status(201).json(await auth.registrar(res.locals.body));
 export const login = async (req, res) => res.json(await auth.iniciarSesion(res.locals.body));
 export const sesion = (req, res) => res.json(auth.perfil(res.locals.usuario));
@@ -14,7 +16,7 @@ export function comprobarUsuario(req, res, next) {
 
 export const editarUsuario = async (req, res) => res.json(await auth.actualizarPerfil(res.locals.usuario, res.locals.body));
 export async function borrarUsuario(req, res) {
-  await res.locals.usuario.deleteOne();
+  await auth.eliminarCuenta(res.locals.usuario);
   res.json({ message: 'Cuenta eliminada.' });
 }
 
