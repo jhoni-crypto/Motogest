@@ -31,6 +31,13 @@ export function Listado({ recurso }) {
     setQuery(Object.entries(filtros).filter(([, valor]) => valor));
   }
 
+  function quitarFiltroDeMotocicleta() {
+    const siguiente = new URLSearchParams(query);
+    siguiente.delete('motocicleta');
+    siguiente.delete('page');
+    setQuery(siguiente);
+  }
+
   function cambiarPagina(page) {
     const siguiente = new URLSearchParams(query);
     siguiente.set('page', page);
@@ -46,7 +53,7 @@ export function Listado({ recurso }) {
       <Select label="Estado" opciones={opcionesTexto(estados)} value={estado} onChange={event => setEstado(event.target.value)} />
       <Select label="Tipo" opciones={opcionesTexto(tipos)} value={tipo} onChange={event => setTipo(event.target.value)} />
       <button>Filtrar</button>
-      {query.has('motocicleta') && <button type="button" onClick={() => setQuery({})}>Ver todas las motos</button>}
+      {query.has('motocicleta') && <button type="button" onClick={quitarFiltroDeMotocicleta}>Ver todas las motos</button>}
     </form>}
     <Aviso cargando={cargando} error={error} vacio={resultado?.items.length === 0} />
     {resultado?.items.length > 0 && <ul className="registros">
