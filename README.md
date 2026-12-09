@@ -77,6 +77,8 @@ Sustituye los valores por los de Atlas y codifica los caracteres especiales de l
 5. Intenta eliminar un cliente con motos o una moto con servicios. La API responde con 409.
 6. Recarga para verificar la sesión y ciérrala para comprobar que se protegen las vistas.
 
+Con la API local encendida, ejecuta `npm --prefix backend run verify:api` desde la raíz para repetir una prueba del recorrido. La prueba usa registros temporales y los elimina al terminar. Puedes definir `API_URL` para indicar otra URL de una instancia de desarrollo.
+
 ## Arquitectura
 
 React consume Express por HTTP. La API usa rutas, controladores, servicios, modelos de Mongoose, esquemas de Joi y middleware. MongoDB conserva los documentos. Una motocicleta referencia a su cliente y un servicio referencia a su motocicleta.
