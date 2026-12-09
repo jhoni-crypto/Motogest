@@ -12,7 +12,6 @@ await Usuario.init();
 const app = express();
 app.use(cors({ origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173' }));
 app.use(express.json({ limit: '32kb' }));
-app.get('/api/v1/salud', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/v1', routes);
 app.use(() => { throw new HttpError(404, 'Ruta no encontrada.'); });
 app.use(manejarError);

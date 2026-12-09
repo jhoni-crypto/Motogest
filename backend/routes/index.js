@@ -1,11 +1,12 @@
 import { Router } from 'express';
-import Joi from 'joi';
 import * as controller from '../controllers/index.js';
 import { autenticar, validar } from '../middlewares/index.js';
-import { consulta, crear, editar, id, login } from '../schemas/index.js';
+import { consulta, crear, cuerpoVacio, editar, login, parametrosId } from '../schemas/index.js';
 
 export const routes = Router();
-const validarId = validar(Joi.object({ id: id.required() }), 'params');
+const validarId = validar(parametrosId, 'params');
+
+routes.get('/salud', controller.salud);
 
 routes.post('/auth/register', validar(crear('usuarios')), controller.registro);
 routes.post('/auth/login', validar(login), controller.login);
@@ -22,7 +23,7 @@ for (const nombre of ['clientes', 'motocicletas', 'servicios']) {
   router.use(autenticar);
   if (nombre === 'servicios') {
     router.get('/', validar(consulta, 'query'), recurso.listar);
-    router.patch('/:id/estado', validarId, validar(Joi.object().max(0)), controller.estado);
+    router.patch('/:id/estado', validarId, validar(cuerpoVacio), controller.estado);
   } else {
     router.get('/', recurso.listar);
   }

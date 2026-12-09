@@ -21,6 +21,10 @@ export async function iniciarSesion({ correo, contraseña }) {
   return { token, usuario: perfil(usuario) };
 }
 
+export async function eliminarCuenta(usuario) {
+  await usuario.deleteOne();
+}
+
 export async function actualizarPerfil(usuario, { contraseña, ...campos }) {
   Object.assign(usuario, campos);
   if (contraseña !== undefined) usuario.passwordHash = await bcrypt.hash(contraseña, 10);
