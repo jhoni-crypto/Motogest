@@ -40,3 +40,10 @@ input, select { min-width: 0; width: 100%; border: 1px solid #6a7c90; border-rad
 dl div { padding: .45rem 0; }
 dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
 .error { color: #ffb8b3; }
+.panel-taller { display: grid; gap: 1rem; }
+.panel-taller h1 { margin-bottom: .25rem; }
+.panel-taller header p { margin: 0; color: #becad6; }
+.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+.tarjeta-resumen { display: grid; gap: .5rem; padding: 1.1rem; background: #202933; border: 1px solid #3b4857; border-radius: .65rem; }
+.tarjeta-resumen span { color: #becad6; }
+.tarjeta-resumen strong { color: #ffcb74; font-size: 2rem; }
