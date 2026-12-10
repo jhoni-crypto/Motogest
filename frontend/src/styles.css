@@ -28,6 +28,7 @@ button:disabled { cursor: default; opacity: .55; }
 .acceso { max-width: 26rem; margin: auto; }
 form.panel { display: grid; gap: 1rem; }
 form.panel button { justify-self: start; }
+.mostrar-clave { justify-self: start; padding: .3rem .5rem; color: #9ed5ff; background: transparent; border-color: #6a7c90; }
 label { display: grid; gap: .35rem; }
 .ayuda { color: #becad6; font-size: .9rem; }
 input, select { min-width: 0; width: 100%; border: 1px solid #6a7c90; border-radius: .35rem; padding: .55rem .65rem; background: #14191f; color: inherit; font: inherit; }

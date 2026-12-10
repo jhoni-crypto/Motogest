@@ -128,6 +128,7 @@ export function Detalle({ recurso, onCerrar }) {
 }
 
 function Campos({ campos, item, opciones, onGuardar, ocupado, error }) {
+  const [mostrarContraseña, setMostrarContraseña] = useState(false);
   const [valores, setValores] = useState(() => Object.fromEntries(campos.map(({ key, type }) => {
     const valor = item?.[key];
     return [key, valor?._id || (type === 'date' ? valor?.slice(0, 10) : valor) || (valor === 0 ? 0 : '')];
@@ -140,7 +141,12 @@ function Campos({ campos, item, opciones, onGuardar, ocupado, error }) {
         const lista = relacion ? opciones : opcionesTexto(valoresSelect);
         return <Select key={key} label={label} opciones={lista} value={valores[key]} onChange={onChange} requerido inicial={lista.length ? 'Selecciona una opción' : 'Sin registros disponibles'} />;
       }
-      return <label key={key}>{label}<input {...atributos} value={valores[key]} onChange={onChange} required={!optional} />
+      return <label key={key}>{label}<input {...atributos}
+        type={atributos.type === 'password' && mostrarContraseña ? 'text' : atributos.type}
+        value={valores[key]} onChange={onChange} required={!optional} />
+        {atributos.type === 'password' && <button type="button" className="mostrar-clave" aria-pressed={mostrarContraseña} onClick={() => setMostrarContraseña(valor => !valor)}>
+          {mostrarContraseña ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        </button>}
         {atributos.type === 'password' && <small className="ayuda">Mínimo 8 caracteres, con una mayúscula, una minúscula y un número.</small>}
       </label>;
     })}

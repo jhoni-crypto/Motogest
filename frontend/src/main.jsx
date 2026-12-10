@@ -11,6 +11,7 @@ function Acceso({ registro, onUsuario }) {
   const navegar = useNavigate();
   const [error, setError] = useState('');
   const [ocupado, setOcupado] = useState(false);
+  const [mostrarContraseña, setMostrarContraseña] = useState(false);
 
   async function enviar(event) {
     event.preventDefault();
@@ -37,9 +38,12 @@ function Acceso({ registro, onUsuario }) {
     <Aviso error={error} cargando={ocupado} />
     {registro && <label>Nombre<input name="nombre" autoComplete="name" maxLength={150} required /></label>}
     <label>Correo<input name="correo" type="email" autoComplete="email" required /></label>
-    <label>Contraseña<input name="contraseña" type="password" autoComplete={registro ? 'new-password' : 'current-password'} minLength={8} maxLength={72}
+    <label>Contraseña<input name="contraseña" type={mostrarContraseña ? 'text' : 'password'} autoComplete={registro ? 'new-password' : 'current-password'} minLength={8} maxLength={72}
       pattern={registro ? '(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).+' : undefined}
       title={registro ? 'Incluye al menos una mayúscula, una minúscula y un número.' : undefined} required /></label>
+    <button type="button" className="mostrar-clave" aria-pressed={mostrarContraseña} onClick={() => setMostrarContraseña(valor => !valor)}>
+      {mostrarContraseña ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+    </button>
     {registro && <small className="ayuda">Mínimo 8 caracteres, con una mayúscula, una minúscula y un número.</small>}
     <button disabled={ocupado}>{registro ? 'Registrarme' : 'Entrar'}</button>
     <Link to={registro ? '/login' : '/registro'}>{registro ? 'Ya tengo cuenta' : 'Crear cuenta'}</Link>
