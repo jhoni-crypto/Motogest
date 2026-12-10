@@ -37,7 +37,10 @@ function Acceso({ registro, onUsuario }) {
     <Aviso error={error} cargando={ocupado} />
     {registro && <label>Nombre<input name="nombre" autoComplete="name" maxLength={150} required /></label>}
     <label>Correo<input name="correo" type="email" autoComplete="email" required /></label>
-    <label>Contraseña<input name="contraseña" type="password" autoComplete={registro ? 'new-password' : 'current-password'} minLength={8} maxLength={72} required /></label>
+    <label>Contraseña<input name="contraseña" type="password" autoComplete={registro ? 'new-password' : 'current-password'} minLength={8} maxLength={72}
+      pattern={registro ? '(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).+' : undefined}
+      title={registro ? 'Incluye al menos una mayúscula, una minúscula y un número.' : undefined} required /></label>
+    {registro && <small className="ayuda">Mínimo 8 caracteres, con una mayúscula, una minúscula y un número.</small>}
     <button disabled={ocupado}>{registro ? 'Registrarme' : 'Entrar'}</button>
     <Link to={registro ? '/login' : '/registro'}>{registro ? 'Ya tengo cuenta' : 'Crear cuenta'}</Link>
   </form>;

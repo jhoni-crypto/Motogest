@@ -19,7 +19,9 @@ export const configuracion = {
   ] },
   usuarios: { titulo: 'Mi cuenta', singular: 'cuenta', campos: [
     { key: 'nombre', label: 'Nombre' }, { key: 'correo', label: 'Correo', type: 'email' },
-    { key: 'contraseña', label: 'Nueva contraseña', type: 'password', minLength: 8, maxLength: 72, optional: true }
+    { key: 'contraseña', label: 'Nueva contraseña', type: 'password', minLength: 8, maxLength: 72,
+      pattern: '(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).+',
+      title: 'Incluye al menos una mayúscula, una minúscula y un número.', optional: true }
   ] }
 };
 

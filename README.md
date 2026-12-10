@@ -83,6 +83,6 @@ Con la API local encendida, ejecuta `npm --prefix backend run verify:api` desde 
 
 React consume Express por HTTP. La API usa rutas, controladores, servicios, modelos de Mongoose, esquemas de Joi y middleware. MongoDB conserva los documentos. Una motocicleta referencia a su cliente y un servicio referencia a su motocicleta.
 
-La sección **Mi cuenta** permite consultar, editar y eliminar la cuenta activa. El servidor guarda la contraseña con bcrypt. La interfaz usa un JWT con caducidad y lo retira del navegador al cerrar sesión.
+La sección **Mi cuenta** permite consultar, editar y eliminar la cuenta activa. El servidor guarda la contraseña con bcrypt. Para registrarse o cambiarla se requieren al menos ocho caracteres, una mayúscula, una minúscula y un número. La interfaz usa un JWT con caducidad y lo retira del navegador al cerrar sesión.
 
 Para guardar cambios de Git, revisa primero `git status` y `git diff`. Añade los archivos de un cambio concreto con `git add <archivo>` y guarda un mensaje descriptivo con `git commit -m "feat: describe el cambio"`. Usa `git push` una vez configurado el repositorio remoto del equipo.

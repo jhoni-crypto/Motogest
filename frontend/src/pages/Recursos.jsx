@@ -140,7 +140,9 @@ function Campos({ campos, item, opciones, onGuardar, ocupado, error }) {
         const lista = relacion ? opciones : opcionesTexto(valoresSelect);
         return <Select key={key} label={label} opciones={lista} value={valores[key]} onChange={onChange} requerido inicial={lista.length ? 'Selecciona una opción' : 'Sin registros disponibles'} />;
       }
-      return <label key={key}>{label}<input {...atributos} value={valores[key]} onChange={onChange} required={!optional} /></label>;
+      return <label key={key}>{label}<input {...atributos} value={valores[key]} onChange={onChange} required={!optional} />
+        {atributos.type === 'password' && <small className="ayuda">Mínimo 8 caracteres, con una mayúscula, una minúscula y un número.</small>}
+      </label>;
     })}
     <button disabled={ocupado || (campos.some(campo => campo.relacion) && !opciones.length)}>Guardar</button>
   </form>;
