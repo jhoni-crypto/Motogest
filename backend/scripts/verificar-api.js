@@ -45,6 +45,15 @@ try {
     motocicleta: moto._id, descripcion: 'Servicio de prueba ' + clave,
     tipoServicio: 'Cambio de aceite', costo: 250, fecha: new Date().toISOString()
   });
+  const detalleMoto = await solicitar('GET', '/motocicletas/' + moto._id, 200);
+  assert.equal(detalleMoto.cliente?._id, cliente._id, 'La moto debe incluir el cliente relacionado.');
+  assert.equal(detalleMoto.cliente.nombre, cliente.nombre);
+
+  const detalleServicio = await solicitar('GET', '/servicios/' + servicio._id, 200);
+  assert.equal(detalleServicio.motocicleta?._id, moto._id, 'El servicio debe incluir la moto relacionada.');
+  assert.equal(detalleServicio.motocicleta.placas, moto.placas);
+  assert.equal(detalleServicio.motocicleta.cliente?._id, cliente._id, 'El servicio debe incluir el cliente de la moto.');
+
   const historial = await solicitar('GET', '/servicios?motocicleta=' + moto._id, 200);
   assert.equal(historial.items[0]._id, servicio._id);
   assert.equal(historial.items[0].motocicleta.cliente._id, cliente._id);
@@ -62,4 +71,4 @@ try {
   }
 }
 
-if (!process.exitCode) console.log('API verificada: sesión, cliente, moto, servicio, historial e integridad.');
+if (!process.exitCode) console.log('API verificada: sesión, cliente, moto, servicio, relaciones, historial e integridad.');
