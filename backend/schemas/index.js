@@ -2,12 +2,17 @@ import Joi from 'joi';
 import { estados, tipos } from '../models/index.js';
 
 export const id = Joi.string().hex().length(24);
+export const parametrosId = Joi.object({ id: id.required() });
+export const cuerpoVacio = Joi.object().max(0);
 const texto = Joi.string().trim().max(150);
 const correo = Joi.string().trim().email({ tlds: false }).lowercase().max(254);
 const contraseña = Joi.string().min(8).max(72, 'utf8');
+const contraseñaSegura = contraseña.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/).messages({
+  'string.pattern.base': 'La contraseña debe incluir una mayúscula, una minúscula y un número.'
+});
 
 export const campos = {
-  usuarios: { nombre: texto, correo, contraseña },
+  usuarios: { nombre: texto, correo, contraseña: contraseñaSegura },
   clientes: { nombre: texto, telefono: Joi.string().trim().pattern(/^[+0-9 ()-]{7,25}$/), correo },
   motocicletas: {
     marca: texto, modelo: texto, placas: texto, cliente: id,
@@ -22,6 +27,7 @@ export const campos = {
 
 export const crear = nombre => Joi.object(campos[nombre]).options({ presence: 'required' });
 export const editar = nombre => Joi.object(campos[nombre]).min(1).required();
+// En el inicio de sesión solo se valida la longitud para permitir cuentas existentes.
 export const login = Joi.object({ correo: correo.required(), contraseña: contraseña.required() }).required();
 export const consulta = Joi.object({
   buscar: Joi.string().trim().max(100).allow(''), estado: Joi.string().valid(...estados),

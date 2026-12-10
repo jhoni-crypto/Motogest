@@ -36,6 +36,7 @@ export async function autenticar(req, res, next) {
 export function manejarError(error, req, res, next) {
   if (res.headersSent) return next(error);
   if (error.code === 11000) return res.status(409).json({ message: 'El correo ya está registrado.' });
+  if (error.type === 'entity.too.large') return res.status(413).json({ message: 'La solicitud supera el límite de 32 KB.' });
   if (error.type === 'entity.parse.failed') return res.status(400).json({ message: 'El JSON enviado no es válido.' });
   if (error instanceof HttpError) return res.status(error.status).json({ message: error.message });
   console.error(error);

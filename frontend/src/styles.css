@@ -28,13 +28,44 @@ button:disabled { cursor: default; opacity: .55; }
 .acceso { max-width: 26rem; margin: auto; }
 form.panel { display: grid; gap: 1rem; }
 form.panel button { justify-self: start; }
+.mostrar-clave { justify-self: start; padding: .3rem .5rem; color: #9ed5ff; background: transparent; border-color: #6a7c90; }
 label { display: grid; gap: .35rem; }
+.ayuda { color: #becad6; font-size: .9rem; }
 input, select { min-width: 0; width: 100%; border: 1px solid #6a7c90; border-radius: .35rem; padding: .55rem .65rem; background: #14191f; color: inherit; font: inherit; }
 .filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); align-items: end; gap: .75rem; }
 .registros { list-style: none; }
 .registros li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; padding: .7rem 0; overflow-wrap: anywhere; }
 .registros li + li { border-top: 1px solid #455266; }
 .registros span, dt { color: #becad6; }
+.registros .estado { align-self: center; padding: .2rem .65rem; border-radius: 999px; font-size: .875rem; font-weight: 650; }
+.registros .estado-pendiente { color: #ffdf9c; background: #664b19; }
+.registros .estado-reparacion { color: #c9e1ff; background: #234b74; }
+.registros .estado-terminado { color: #d1f5dc; background: #285337; }
+.registros .estado-entregado { color: #e1e7f0; background: #41475a; }
 dl div { padding: .45rem 0; }
 dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
 .error { color: #ffb8b3; }
+.panel-taller { display: grid; gap: 1rem; }
+.panel-taller h1 { margin-bottom: .25rem; }
+.panel-taller header p { margin: 0; color: #becad6; }
+.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+.tarjeta-resumen { display: grid; gap: .5rem; padding: 1.1rem; background: #202933; border: 1px solid #3b4857; border-radius: .65rem; }
+.tarjeta-resumen span { color: #becad6; }
+.tarjeta-resumen strong { color: #ffcb74; font-size: 2rem; }
+button, .boton, input, select, .tarjeta-resumen { transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+button:not(:disabled):hover, .boton:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.mostrar-clave:hover { background: #293643; filter: none; }
+a:not(.boton):hover { text-decoration: underline; text-underline-offset: .2rem; }
+input:focus, select:focus { border-color: #9ed5ff; box-shadow: 0 0 0 3px #9ed5ff2b; }
+.tarjeta-resumen:hover { border-color: #6a7c90; transform: translateY(-2px); }
+@media (max-width: 600px) {
+  main { width: min(100% - 1rem, 68rem); margin: 1rem auto; }
+  .barra { gap: .75rem; }
+  .barra nav { width: 100%; gap: .5rem; }
+  .barra nav a, .barra nav button { flex: 1 1 auto; text-align: center; }
+  .acciones > * { flex: 1 1 100%; text-align: center; }
+  .paginacion { justify-content: space-between; gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

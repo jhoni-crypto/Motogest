@@ -14,6 +14,12 @@ function Select({ label, opciones, value, onChange, requerido = false, inicial =
 }
 
 const opcionesTexto = valores => valores.map(valor => ({ id: valor, texto: valor }));
+const clasePorEstado = {
+  Pendiente: 'pendiente',
+  'En reparación': 'reparacion',
+  Terminado: 'terminado',
+  Entregado: 'entregado'
+};
 
 export function Listado({ recurso }) {
   const [query, setQuery] = useSearchParams();
@@ -31,6 +37,13 @@ export function Listado({ recurso }) {
     setQuery(Object.entries(filtros).filter(([, valor]) => valor));
   }
 
+  function quitarFiltroDeMotocicleta() {
+    const siguiente = new URLSearchParams(query);
+    siguiente.delete('motocicleta');
+    siguiente.delete('page');
+    setQuery(siguiente);
+  }
+
   function cambiarPagina(page) {
     const siguiente = new URLSearchParams(query);
     siguiente.set('page', page);
@@ -46,13 +59,15 @@ export function Listado({ recurso }) {
       <Select label="Estado" opciones={opcionesTexto(estados)} value={estado} onChange={event => setEstado(event.target.value)} />
       <Select label="Tipo" opciones={opcionesTexto(tipos)} value={tipo} onChange={event => setTipo(event.target.value)} />
       <button>Filtrar</button>
-      {query.has('motocicleta') && <button type="button" onClick={() => setQuery({})}>Ver todas las motos</button>}
+      {query.has('motocicleta') && <button type="button" onClick={quitarFiltroDeMotocicleta}>Ver todas las motos</button>}
     </form>}
     <Aviso cargando={cargando} error={error} vacio={resultado?.items.length === 0} />
     {resultado?.items.length > 0 && <ul className="registros">
       {resultado.items.map(item => <li key={item._id}>
         <Link to={'/' + recurso + '/' + item._id}>{nombreRegistro(item)}</Link>
-        <span>{item.estado || item.correo || item.cliente?.nombre}</span>
+        <span className={clasePorEstado[item.estado] ? 'estado estado-' + clasePorEstado[item.estado] : undefined}>
+          {item.estado || item.correo || item.cliente?.nombre}
+        </span>
       </li>)}
     </ul>}
     {resultado?.page && <nav className="paginacion" aria-label="Paginación">
@@ -121,6 +136,7 @@ export function Detalle({ recurso, onCerrar }) {
 }
 
 function Campos({ campos, item, opciones, onGuardar, ocupado, error }) {
+  const [mostrarContraseña, setMostrarContraseña] = useState(false);
   const [valores, setValores] = useState(() => Object.fromEntries(campos.map(({ key, type }) => {
     const valor = item?.[key];
     return [key, valor?._id || (type === 'date' ? valor?.slice(0, 10) : valor) || (valor === 0 ? 0 : '')];
@@ -133,7 +149,14 @@ function Campos({ campos, item, opciones, onGuardar, ocupado, error }) {
         const lista = relacion ? opciones : opcionesTexto(valoresSelect);
         return <Select key={key} label={label} opciones={lista} value={valores[key]} onChange={onChange} requerido inicial={lista.length ? 'Selecciona una opción' : 'Sin registros disponibles'} />;
       }
-      return <label key={key}>{label}<input {...atributos} value={valores[key]} onChange={onChange} required={!optional} /></label>;
+      return <label key={key}>{label}<input {...atributos}
+        type={atributos.type === 'password' && mostrarContraseña ? 'text' : atributos.type}
+        value={valores[key]} onChange={onChange} required={!optional} />
+        {atributos.type === 'password' && <button type="button" className="mostrar-clave" aria-pressed={mostrarContraseña} onClick={() => setMostrarContraseña(valor => !valor)}>
+          {mostrarContraseña ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        </button>}
+        {atributos.type === 'password' && <small className="ayuda">Mínimo 8 caracteres, con una mayúscula, una minúscula y un número.</small>}
+      </label>;
     })}
     <button disabled={ocupado || (campos.some(campo => campo.relacion) && !opciones.length)}>Guardar</button>
   </form>;
