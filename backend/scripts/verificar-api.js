@@ -5,7 +5,7 @@ const base = (process.env.API_URL || 'http://localhost:3000/api/v1').replace(/\/
 const clave = randomUUID();
 const credenciales = {
   correo: 'prueba-' + clave + '@motogest.example',
-  contraseña: randomUUID()
+  contraseña: randomUUID() + 'Aa1'
 };
 const limpieza = [];
 let token;
@@ -45,6 +45,9 @@ try {
     motocicleta: moto._id, descripcion: 'Servicio de prueba ' + clave,
     tipoServicio: 'Cambio de aceite', costo: 250, fecha: new Date().toISOString()
   });
+  await solicitar('PATCH', '/servicios/' + servicio._id, 400, { costo: -1 });
+  assert.equal((await solicitar('GET', '/servicios/' + servicio._id, 200)).costo, 250,
+    'Un costo negativo no debe modificar el servicio.');
   const detalleMoto = await solicitar('GET', '/motocicletas/' + moto._id, 200);
   assert.equal(detalleMoto.cliente?._id, cliente._id, 'La moto debe incluir el cliente relacionado.');
   assert.equal(detalleMoto.cliente.nombre, cliente.nombre);
@@ -71,4 +74,4 @@ try {
   }
 }
 
-if (!process.exitCode) console.log('API verificada: sesión, cliente, moto, servicio, relaciones, historial e integridad.');
+if (!process.exitCode) console.log('API verificada: sesión, cliente, moto, servicio, costo, relaciones, historial e integridad.');
