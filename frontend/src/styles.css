@@ -37,6 +37,11 @@ input, select { min-width: 0; width: 100%; border: 1px solid #6a7c90; border-rad
 .registros li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; padding: .7rem 0; overflow-wrap: anywhere; }
 .registros li + li { border-top: 1px solid #455266; }
 .registros span, dt { color: #becad6; }
+.registros .estado { align-self: center; padding: .2rem .65rem; border-radius: 999px; font-size: .875rem; font-weight: 650; }
+.registros .estado-pendiente { color: #ffdf9c; background: #664b19; }
+.registros .estado-reparacion { color: #c9e1ff; background: #234b74; }
+.registros .estado-terminado { color: #d1f5dc; background: #285337; }
+.registros .estado-entregado { color: #e1e7f0; background: #41475a; }
 dl div { padding: .45rem 0; }
 dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
 .error { color: #ffb8b3; }

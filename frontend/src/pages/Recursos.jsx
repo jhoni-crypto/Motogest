@@ -14,6 +14,12 @@ function Select({ label, opciones, value, onChange, requerido = false, inicial =
 }
 
 const opcionesTexto = valores => valores.map(valor => ({ id: valor, texto: valor }));
+const clasePorEstado = {
+  Pendiente: 'pendiente',
+  'En reparación': 'reparacion',
+  Terminado: 'terminado',
+  Entregado: 'entregado'
+};
 
 export function Listado({ recurso }) {
   const [query, setQuery] = useSearchParams();
@@ -59,7 +65,9 @@ export function Listado({ recurso }) {
     {resultado?.items.length > 0 && <ul className="registros">
       {resultado.items.map(item => <li key={item._id}>
         <Link to={'/' + recurso + '/' + item._id}>{nombreRegistro(item)}</Link>
-        <span>{item.estado || item.correo || item.cliente?.nombre}</span>
+        <span className={clasePorEstado[item.estado] ? 'estado estado-' + clasePorEstado[item.estado] : undefined}>
+          {item.estado || item.correo || item.cliente?.nombre}
+        </span>
       </li>)}
     </ul>}
     {resultado?.page && <nav className="paginacion" aria-label="Paginación">
